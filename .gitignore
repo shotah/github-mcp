@@ -1,0 +1,5 @@
+/github-mcp
+/bin/
+/.cache/
+coverage.out
+coverage.txt
