@@ -15,7 +15,7 @@
 
 GitHub issues, pull requests, and checks over MCP stdio. Server id `github`. The host calls `github__issues_list`.
 
-Needs `GITHUB_TOKEN` (or `GH_TOKEN`) in the process environment. A missing token fails at startup so the host can skip this server and keep `fs` up. It is in the default george grant with `force = true`.
+Needs `GITHUB_TOKEN` (or `GH_TOKEN`) in the process environment. Without one, the process still finishes the handshake, publishes no tools, and writes `GITHUB_TOKEN is not set` to stderr and to the server instructions. The other servers stay up. It is in the default george grant with `force = true`.
 
 No local diff, stage, or commit. Those stay on `git` and `fs`. Naming: [george docs/mcp-naming.md](https://github.com/shotah/george/blob/main/docs/mcp-naming.md).
 

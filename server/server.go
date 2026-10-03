@@ -12,10 +12,9 @@ const ServerName = "github"
 var ServerVersion = "0.1.0"
 
 // New creates a stdio MCP server with tool capabilities.
-func New() *mcpserver.MCPServer {
-	return mcpserver.NewMCPServer(
-		ServerName,
-		ServerVersion,
-		mcpserver.WithToolCapabilities(true),
-	)
+func New(opts ...mcpserver.ServerOption) *mcpserver.MCPServer {
+	all := make([]mcpserver.ServerOption, 0, 1+len(opts))
+	all = append(all, mcpserver.WithToolCapabilities(true))
+	all = append(all, opts...)
+	return mcpserver.NewMCPServer(ServerName, ServerVersion, all...)
 }
